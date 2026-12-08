@@ -1,4 +1,4 @@
-// ! Objects
+//! Objects
 /* An object is used to store related data together. In JavaScript, an object is a collection of key-value pairs, where each key is a string (or a symbol) and each value can be any data type, including other objects. 
 => An object can also contain functions. A function inside an object is called a method.
 => It is a versatile variable.While defining keys and values no semicolon is allowed
@@ -65,9 +65,25 @@ let student = {
 };
 // student.greet();
 
+//! Method Shorthand
+// JavaScript provides a shorter way to write methods.
+/* const obj = { 
+    name: "Kodyfier", 
+    greet() { 
+        console.log(this); 
+    }, 
+};
+obj.greet(); //gave object
+
+? With fat arrow-it cant acess this keyword
+greet: () => {
+        console.log(this);
+   },
+console.log(obj);  //gave global object window */
+
 //? Data Modeling
 /* Data modeling means creating a structure for representing data and showing how different pieces of data are related to each other.In simple words: We decide how we want to store and organize our data.
-Objects are very useful for this because they can represent  real-world entities.
+Objects are very useful for this because they can represent real-world entities.
 *For example: a car, a user, a product, a student
 
 *We can create an object for a car:
@@ -135,7 +151,7 @@ const objC = objA;
 //! JSON (JavaScript Object Notation)
 // JSON is a common format used to exchange data.JavaScript objects can be converted into JSON, and JSON can be converted back into JavaScript objects.There are two important methods:
 
-//? 1)JSON.stringify(): Object → JSON String
+//? 1) JSON.stringify(): Object → JSON String
 let objI = { 
     id: 5, 
     name: "veer"
@@ -143,67 +159,12 @@ let objI = {
 let jsonString=JSON.stringify(objI);
 // console.log(jsonString); // {"id":5,"name":"veer"} 
 
-//? 2)JSON.parse(): JSON string → Object
+//? 2) JSON.parse(): JSON string → Object
 let parsedObject = JSON.parse(jsonString);
 // console.log(parsedObject);
 
 //todo  Difference: String values require quotes, whereas object property keys usually do not require quotes (but quotes are allowed).Quotes are required when the key contains spaces or special characters.
 
-
-//!"this" Object
-/* The this keyword is used to refer to an object.But the exact object that this refers to depends on how and where this is used.The value of this depends on how the function is called. Some important cases are:
-
-?1. Inside an object method
-this refers to the object.
-*EX- const obj = {
-  name: "Kodyfier",
-  greet: function () {
-    console.log(this);
-  },
-};
-obj.greet(); // on console shows actual obj data
-
-?2. Alone
-this refers to the global object (Window). 
-*Ex- this
- 
-?3. Inside a normal function
-this refers to the global object (Window).
-*EX- function callme() {
-  console.log(this); 
-}
-callme(); //on console returns Window object
-
-?4. Inside a strict-mode function
-this is undefined.
-*Example- 
-("use strict");
-x = 5;
-console.log(x); // if not-strict gives error
-
-?5. Inside an event
-this refers to the element that received the event.
-
-?6. Using call(), apply(), and bind()
-These methods can be used to control which object this refers to. */
-
-//*Note- this is not a variable. It is a keyword. You cannot change the value of this.
-
-//! Method Shorthand
-// JavaScript provides a shorter way to write methods.
-/* const obj = { 
-    name: "Kodyfier", 
-    greet() { 
-        console.log(this); 
-    }, 
-};
-obj.greet(); //gave object
-
-? With fat arrow-it cant acess this keyword
-greet: () => {
-        console.log(this);
-   },
-console.log(obj);  //gave global object window */
 
 //! Objects Useful Methods
 
